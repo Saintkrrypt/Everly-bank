@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101d35">
+<title>Everly Bank | Joint Account</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap');
+:root{--navy:#103b2d;--navy-light:#18513c;--blue:#168653;--blue-light:#e8f6ee;--text:#17243b;--muted:#8792a5;--bg:#f5f7fb;--white:#fff;--border:#edf0f5;--green:#20ad78;--red:#e45d69}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text)}
+button,input,select,textarea{font:inherit}button{cursor:pointer;border:0}.hidden{display:none!important}
+.login-screen{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:25px;background:radial-gradient(circle at 15% 15%,#246044 0,transparent 35%),radial-gradient(circle at 90% 90%,#1b5039 0,transparent 35%),#101d35;opacity:1;transition:opacity .45s,transform .45s}
+.login-screen.is-leaving{opacity:0;transform:scale(.985);pointer-events:none}
+.login-card{background:white;width:100%;max-width:430px;padding:42px 35px;border-radius:22px;box-shadow:0 25px 80px #0003}
+.login-brand,.sidebar-brand{display:flex;align-items:center;gap:12px}.login-brand{margin-bottom:42px}
+.brand-mark{width:43px;height:43px;background:#e8f6ee;border-radius:13px;display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0}
+.brand-mark img{width:100%;height:100%;object-fit:contain}
+.brand-name{font-family:'Manrope',sans-serif;font-size:19px;font-weight:800;letter-spacing:-.6px}
+.login-card h1{font-family:'Manrope',sans-serif;font-size:27px;margin-bottom:9px}
+.login-subtitle{color:var(--muted);font-size:14px;margin-bottom:30px;line-height:1.6}
+.form-group{margin-bottom:19px}.form-group label{display:block;font-size:13px;font-weight:700;margin-bottom:9px}
+.form-group input,.form-group select,.form-group textarea{width:100%;padding:15px;border:1px solid #e3e8f0;border-radius:10px;outline:none;background:#fafbfe;font-size:14px;color:var(--text)}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--blue);background:white}
+.login-btn{width:100%;min-height:51px;padding:15px;border-radius:10px;background:var(--blue);color:white;font-weight:700;margin-top:8px;transition:.2s;display:flex;align-items:center;justify-content:center;gap:10px}
+.login-btn:hover{background:#168653;transform:translateY(-1px)}.login-btn.is-loading{opacity:.85;cursor:wait}.login-btn.is-loading:after{content:"";width:16px;height:16px;border:2px solid #ffffff66;border-top-color:white;border-radius:50%;animation:spin .7s linear infinite}
+.login-btn.is-success{background:var(--green)}
+.login-error{color:var(--red);font-size:13px;margin-top:14px;display:none}
+.login-card.shake{animation:shake .4s ease}@keyframes shake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+.login-footer{margin-top:27px;color:#a1aaba;text-align:center;font-size:11px;line-height:1.5}
+.app{min-height:100vh;display:flex}.app.dashboard-enter{animation:enter .6s ease both}@keyframes enter{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.sidebar{width:250px;background:var(--navy);color:white;padding:28px 19px;position:fixed;left:0;top:0;bottom:0;display:flex;flex-direction:column;z-index:20;overflow-y:auto}
+.sidebar-brand{padding:0 8px;margin-bottom:55px}.sidebar-brand .brand-mark{background:white}.sidebar-brand .brand-name{color:white}
+.nav-label{color:#8493ad;font-size:10px;font-weight:800;letter-spacing:1.5px;padding:0 13px;margin-bottom:14px}
+.nav-item{width:100%;padding:13px 14px;border-radius:9px;display:flex;align-items:center;gap:13px;color:#aebbd0;font-size:13px;margin-bottom:6px;cursor:pointer;transition:.2s;background:transparent;text-align:left}
+.nav-item:hover,.nav-item.active{background:#24543e;color:white}.nav-icon{width:19px;text-align:center;font-size:16px}
+.sidebar-bottom{margin-top:auto;padding-top:18px}.sidebar-user{border-top:1px solid #294b3a;padding:20px 5px 0;display:flex;align-items:center;gap:10px}
+.avatar,.top-avatar{width:36px;height:36px;border-radius:50%;background:#d5efdf;color:#168653;display:flex;justify-content:center;align-items:center;font-weight:800;font-size:13px;flex-shrink:0}
+.user-name{font-size:12px;font-weight:700}.user-role{color:#8d9bb3;font-size:10px;margin-top:4px}
+.main{margin-left:250px;width:calc(100% - 250px);padding:32px 38px;max-width:1600px}
+.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:35px;gap:15px}
+.welcome h1{font-family:'Manrope',sans-serif;font-size:25px;font-weight:800}.welcome p{color:var(--muted);font-size:13px;margin-top:6px}
+.topbar-right{display:flex;align-items:center;gap:17px}.notification{width:39px;height:39px;border-radius:11px;background:white;border:1px solid var(--border);font-size:17px;color:var(--text)}
+.top-avatar{width:39px;height:39px}.section-heading{font-family:'Manrope',sans-serif;font-size:16px;font-weight:800;margin-bottom:17px}
+.balance-card{background:linear-gradient(115deg,#164b37,#13794b 75%,#22a06b);padding:29px;border-radius:17px;color:white;position:relative;overflow:hidden;margin-bottom:30px}
+.balance-card:after{content:"";position:absolute;width:240px;height:240px;border:1px solid #ffffff1f;border-radius:50%;right:-55px;top:-110px;box-shadow:0 0 0 25px #ffffff0a,0 0 0 55px #ffffff08}
+.balance-top{display:flex;justify-content:space-between;align-items:center;position:relative;z-index:1;gap:12px}
+.balance-label{color:#d7efdf;font-size:13px}.balance-toggle{color:white;background:#ffffff26;padding:8px 12px;border-radius:8px;font-size:12px}
+.balance-amount{font-family:'Manrope',sans-serif;font-size:36px;font-weight:800;letter-spacing:-1.5px;margin:16px 0 25px;position:relative;z-index:1;overflow-wrap:anywhere}
+.balance-bottom{display:flex;justify-content:space-between;align-items:center;gap:15px;position:relative;z-index:1;flex-wrap:wrap}
+.balance-bottom small{display:block;color:#c5e6d1;font-size:11px;margin-bottom:5px}.balance-bottom strong{font-size:13px}
+.account-status{background:#ffffff26;padding:8px 12px;border-radius:20px;font-size:11px;white-space:nowrap}
+.stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px;margin-bottom:32px}
+.stat-card{background:white;border:1px solid var(--border);padding:20px;border-radius:13px}
+.stat-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:17px}.stat-icon{width:35px;height:35px;border-radius:10px;background:var(--blue-light);display:flex;align-items:center;justify-content:center;color:var(--blue);font-size:17px}
+.stat-label{color:var(--muted);font-size:12px}.stat-value{font-family:'Manrope',sans-serif;font-size:21px;font-weight:800}
+.panel{background:white;border:1px solid var(--border);border-radius:14px;padding:22px;margin-bottom:25px}
+.panel-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:21px}.panel-heading h2{font-size:15px;font-weight:800}.panel-link{color:var(--blue);font-size:12px;font-weight:700;background:transparent}
+.payment-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
+.payment-item{border:1px solid var(--border);padding:19px 10px;border-radius:12px;text-align:center;cursor:pointer;transition:.2s;background:white;color:var(--text);min-width:0}
+.payment-item:hover{border-color:#b9e3ca;background:#f9faff;transform:translateY(-2px)}
+.pay-logo{height:43px;width:43px;margin:0 auto 12px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.pay-logo img{width:100%;height:100%;object-fit:contain;padding:3px}
+.payment-item strong{font-size:12px;display:block}.payment-item small{color:var(--muted);font-size:10px;display:block;margin-top:5px}
+.methods-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
+.method-item{border:1px solid var(--border);border-radius:11px;padding:15px;display:flex;align-items:center;gap:12px;cursor:pointer;transition:.2s;background:white;color:var(--text);text-align:left;min-width:0}
+.method-item:hover{border-color:#b9e3ca;background:#f9faff}
+.method-icon{width:39px;height:39px;border-radius:10px;background:#f2f5fb;display:flex;align-items:center;justify-content:center;overflow:hidden;font-size:18px;flex-shrink:0}
+.method-icon img{width:100%;height:100%;object-fit:contain;padding:4px}
+.method-item strong{display:block;font-size:12px}.method-item small{color:var(--muted);font-size:10px;margin-top:4px;display:block}
+.cards-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.bank-card{min-height:175px;border-radius:14px;padding:20px;color:white;background:linear-gradient(130deg,#192b49,#13794b);position:relative;overflow:hidden}
+.bank-card.second{background:linear-gradient(130deg,#242b40,#596b89)}
+.bank-card:after{content:"";position:absolute;width:160px;height:160px;border-radius:50%;border:1px solid #ffffff22;right:-45px;bottom:-75px;box-shadow:0 0 0 20px #ffffff0a}
+.card-top{display:flex;justify-content:space-between;font-size:12px;font-weight:800;gap:8px}.card-chip{width:30px;height:23px;border-radius:5px;background:linear-gradient(135deg,#f4d99c,#bd9b53);margin:22px 0 13px}
+.card-number{letter-spacing:2px;font-size:14px;margin-bottom:16px}.card-bottom{display:flex;justify-content:space-between;gap:10px;font-size:10px;color:#dbe4f7;flex-wrap:wrap}
+.holders-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.holder{border:1px solid var(--border);border-radius:12px;padding:16px;display:flex;align-items:center;gap:12px;min-width:0}
+.holder .avatar{width:43px;height:43px}.holder-name{font-size:13px;font-weight:800}.holder-role{font-size:11px;color:var(--muted);margin-top:4px}.holder-tag{margin-left:auto;font-size:9px;font-weight:800;color:#168653;background:#edf2ff;border-radius:20px;padding:6px 8px;white-space:nowrap}
+.empty-transactions{border:1px dashed #dce3ed;border-radius:11px;padding:35px 15px;text-align:center;color:var(--muted)}
+.empty-transactions .empty-icon{font-size:25px;margin-bottom:9px;color:#9ba8b8}.empty-transactions strong{display:block;color:#506078;font-size:13px;margin-bottom:5px}.empty-transactions p{font-size:11px;line-height:1.5}
+.demo-note{text-align:center;color:#a0a9b8;font-size:10px;padding:20px 0;line-height:1.5}
+.modal-overlay{position:fixed;inset:0;background:#0c172a8c;display:none;align-items:center;justify-content:center;padding:20px;z-index:100}
+.modal-overlay.show{display:flex;animation:fade .18s ease}
+.modal{background:white;border-radius:17px;width:100%;max-width:390px;padding:30px;text-align:center;box-shadow:0 20px 60px #0003;animation:pop .2s ease}
+.modal-icon{width:54px;height:54px;border-radius:50%;background:#edf2ff;color:var(--blue);display:flex;justify-content:center;align-items:center;font-size:23px;margin:0 auto 18px}
+.modal h2{font-family:'Manrope',sans-serif;font-size:19px;margin-bottom:10px}.modal p{color:var(--muted);font-size:13px;line-height:1.7}
+.modal-close{width:100%;padding:13px;background:var(--blue);color:white;border-radius:9px;font-weight:700;margin-top:23px}
+.mobile-menu-btn{display:none;width:39px;height:39px;border-radius:10px;background:white;border:1px solid var(--border);font-size:19px;color:var(--navy)}
+.mobile-nav-backdrop{display:none}
+@keyframes spin{to{transform:rotate(360deg)}}@keyframes fade{from{opacity:0}to{opacity:1}}@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:none}}
+@media(max-width:1100px){.sidebar{width:220px}.main{margin-left:220px;width:calc(100% - 220px);padding:27px 24px}.methods-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){
+ .sidebar{width:260px;transform:translateX(-105%);transition:transform .25s ease;box-shadow:15px 0 40px #07152c35}
+ .sidebar.mobile-open{transform:translateX(0)}
+ .mobile-nav-backdrop.show{display:block;position:fixed;inset:0;background:#07152c80;z-index:15}
+ .main{margin-left:0;width:100%;padding:19px 14px 35px}
+ .topbar{margin-bottom:24px;align-items:flex-start}
+ .topbar-left{display:flex;align-items:center;gap:10px;min-width:0}
+ .mobile-menu-btn{display:block;flex-shrink:0}
+ .welcome h1{font-size:19px}.welcome p{font-size:11px;line-height:1.45}
+ .topbar-right{gap:9px}.notification{width:36px;height:36px}.top-avatar{width:36px;height:36px}
+ .balance-card{padding:21px;border-radius:15px;margin-bottom:22px}
+ .balance-amount{font-size:30px;margin:15px 0 22px}
+ .balance-bottom{display:grid;grid-template-columns:1fr 1fr;gap:15px}.account-status{justify-self:start}
+ .stats-grid{grid-template-columns:1fr;gap:10px;margin-bottom:23px}
+ .stat-card{padding:15px}.stat-top{margin-bottom:9px}.stat-value{font-size:19px}
+ .payment-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .payment-item{padding:15px 8px}.pay-logo{height:38px;width:38px}
+ .methods-grid{grid-template-columns:1fr 1fr;gap:9px}.method-item{padding:12px 9px;gap:8px}.method-icon{width:34px;height:34px}
+ .cards-grid,.holders-grid{grid-template-columns:1fr}
+ .panel{padding:16px;margin-bottom:18px}.panel-heading{margin-bottom:16px}
+ .section-heading{font-size:15px}.login-card{padding:32px 23px}
+}
+@media(max-width:390px){.main{padding-left:11px;padding-right:11px}.welcome h1{font-size:17px}.welcome p{max-width:190px}.topbar-right{gap:6px}.methods-grid{grid-template-columns:1fr}.balance-amount{font-size:27px}.balance-label{font-size:11px}.balance-toggle{font-size:10px;padding:7px 9px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+
+
+
+.history-action-row{display:flex;justify-content:flex-end;margin-top:20px;position:relative;z-index:1}
+.history-button{display:inline-flex;align-items:center;gap:9px;padding:10px 17px;border:1px solid #ffffff55;border-radius:9px;background:#ffffff18;color:#fff;font-size:12px;font-weight:700;transition:background .2s,transform .2s}
+.history-button:hover{background:#ffffff2b;transform:translateY(-1px)}
+.history-button-icon{font-size:16px;line-height:1}
+
+.fixed-label{font-size:10px;font-weight:700;color:#168653;background:#e8f6ee;padding:6px 9px;border-radius:20px;white-space:nowrap}
+</style>
+</head>
+<body>
+
+<section class="login-screen" id="loginScreen">
+ <div class="login-card">
+  <div class="login-brand">
+   <div class="brand-mark"><img src="assets/simple-bank.png" alt="Simple Bank"></div>
+   <div class="brand-name">Everly Bank</div>
+  </div>
+  <h1>Welcome back.</h1>
+  <p class="login-subtitle">Sign in to access your joint account dashboard.</p>
+  <form id="loginForm">
+   <div class="form-group"><label for="email">Email address</label><input type="email" id="email" placeholder="Enter your email" autocomplete="username" required></div>
+   <div class="form-group"><label for="password">Password</label><input type="password" id="password" placeholder="Enter your password" autocomplete="current-password" required></div>
+   <button class="login-btn" type="submit">Sign In</button>
+   <p class="login-error" id="loginError">Incorrect email or password. Please try again.</p>
+  </form>
+  <div class="login-footer">© 2020 Everly Bank.</div>
+ </div>
+</section>
+
+<div class="app hidden" id="app">
+ <aside class="sidebar" id="sidebar">
+  <div class="sidebar-brand"><div class="brand-mark"><img src="assets/simple-bank.png" alt="Everly Bank"></div><div class="brand-name">Everly Bank</div></div>
+  <div class="nav-label">MAIN MENU</div>
+  <button class="nav-item active" data-page="dashboard"><span class="nav-icon">▦</span>Dashboard</button>
+  <button class="nav-item" data-page="transfers"><span class="nav-icon">↗</span>Transfers</button>
+  <button class="nav-item" type="button" data-action><span class="nav-icon">◷</span>Transactions</button>
+  <button class="nav-item" data-page="cards"><span class="nav-icon">▣</span>My Cards</button>
+  <div class="nav-label" style="margin-top:35px">ACCOUNT</div>
+  <button class="nav-item" data-page="profile"><span class="nav-icon">♙</span>Account Holders</button>
+  <button class="nav-item" data-page="settings"><span class="nav-icon">⚙</span>Settings</button>
+  <button class="nav-item" id="logoutBtn"><span class="nav-icon">⇥</span>Logout</button>
+  <div class="sidebar-bottom"><div class="sidebar-user"><div class="avatar">ME</div><div><div class="user-name">MARCUS EDWARDS</div><div class="user-role">Joint Account Holder</div></div></div></div>
+ </aside>
+ <div class="mobile-nav-backdrop" id="navBackdrop"></div>
+ <main class="main">
+  <header class="topbar">
+   <div class="topbar-left"><button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open navigation">☰</button><div class="welcome"><h1 id="welcomeTitle">Welcome, Marcus 👋</h1><p>Here's what's happening with your joint account.</p></div></div>
+   <div class="topbar-right"><button class="notification" data-action aria-label="Notifications">♧</button><div class="top-avatar">ME</div></div>
+  </header>
+
+  <section class="page-section" id="page-dashboard">
+   <div class="section-heading">Account Overview</div>
+   <section class="balance-card">
+    <div class="balance-top"><div class="balance-label">Total Account Balance</div><button class="balance-toggle" id="toggleBalance">◉ Hide balance</button></div>
+    <div class="balance-amount" id="balanceAmount">$1,750,000.00</div>
+    <div class="balance-bottom">
+     <div><small>Primary Account Holder</small><strong>LYNETTE MINTON</strong></div>
+     <div><small>Joint Account Holder</small><strong>MARCUS EDWARDS</strong></div>
+     <div class="account-status">● Joint account</div>
+    </div>
+    <div class="history-action-row">
+     <button class="history-button" type="button" data-action>
+      <span class="history-button-icon">↻</span>
+      <span>History</span>
+     </button>
+    </div>
+   </section>
+
+   <section class="panel">
+    <div class="panel-heading"><h2>Payment Methods</h2><button class="panel-link" data-action>View all →</button></div>
+    <div class="payment-grid">
+     <button class="payment-item" data-action><span class="pay-logo"><img src="assets/paypal.png" alt="PayPal"></span><strong>PayPal</strong><small>Online payment</small></button>
+     <button class="payment-item" data-action><span class="pay-logo"><img src="assets/cash-app.png" alt="Cash App"></span><strong>Cash App</strong><small>Quick payment</small></button>
+     <button class="payment-item" data-action><span class="pay-logo"><img src="assets/bitcoin.png" alt="Bitcoin"></span><strong>Bitcoin</strong><small>Cryptocurrency</small></button>
+     <button class="payment-item" data-action><span class="pay-logo"><img src="assets/chime.png" alt="Chime"></span><strong>Chime</strong><small>Digital banking</small></button>
+    </div>
+   </section>
+
+   <section class="panel">
+    <div class="panel-heading"><h2>Withdrawal Methods</h2><button class="panel-link" data-action>Manage →</button></div>
+    <div class="methods-grid">
+     <button class="method-item" data-action><span class="method-icon"><img src="assets/paypal.png" alt="PayPal"></span><span><strong>PayPal</strong><small>Withdraw to PayPal</small></span></button>
+     <button class="method-item" data-action><span class="method-icon"><img src="assets/cash-app.png" alt="Cash App"></span><span><strong>Cash App</strong><small>Withdraw to Cash App</small></span></button>
+     <button class="method-item" data-action><span class="method-icon">🏦</span><span><strong>Bank Transfer</strong><small>Transfer to bank</small></span></button>
+     <button class="method-item" data-action><span class="method-icon"><img src="assets/chime.png" alt="Chime"></span><span><strong>Chime</strong><small>Withdraw to Chime</small></span></button>
+    </div>
+   </section>
+
+   <section class="panel">
+    <div class="panel-heading"><h2>My Cards</h2><button class="panel-link" data-page-link="cards">Manage cards →</button></div>
+    <div class="cards-grid">
+     <div class="bank-card"><div class="card-top"><span>SIMPLE BANK</span><span>VISA</span></div><div class="card-chip"></div><div class="card-number">•••• &nbsp; •••• &nbsp; •••• &nbsp; 4829</div><div class="card-bottom"><span>JOINT ACCOUNT</span><span>12/29</span></div></div>
+     <div class="bank-card second"><div class="card-top"><span>SIMPLE BANK</span><span>MASTER CARD</span></div><div class="card-chip"></div><div class="card-number">•••• &nbsp; •••• &nbsp; •••• &nbsp; 9032</div><div class="card-bottom"><span>JOINT ACCOUNT</span><span>08/30</span></div></div>
+    </div>
+   </section>
+
+
+  </section>
+
+  <section class="page-section hidden" id="page-transfers">
+   <div class="section-heading">Transfers & Payments</div>
+   <section class="panel"><div class="panel-heading"><h2>Choose a payment method</h2></div><div class="payment-grid">
+    <button class="payment-item" data-action><span class="pay-logo"><img src="assets/paypal.png" alt="PayPal"></span><strong>PayPal</strong><small>Online payment</small></button>
+    <button class="payment-item" data-action><span class="pay-logo"><img src="assets/cash-app.png" alt="Cash App"></span><strong>Cash App</strong><small>Quick payment</small></button>
+    <button class="payment-item" data-action><span class="pay-logo"><img src="assets/bitcoin.png" alt="Bitcoin"></span><strong>Bitcoin</strong><small>Cryptocurrency</small></button>
+    <button class="payment-item" data-action><span class="pay-logo"><img src="assets/chime.png" alt="Chime"></span><strong>Chime</strong><small>Digital banking</small></button>
+   </div></section>
+   <section class="panel"><div class="panel-heading"><h2>Transfer options</h2></div><div class="methods-grid">
+    <button class="method-item" data-action><span class="method-icon">↗</span><span><strong>Send money</strong><small>Start a transfer</small></span></button>
+    <button class="method-item" data-action><span class="method-icon">＋</span><span><strong>Add money</strong><small>Deposit options</small></span></button>
+    <button class="method-item" data-action><span class="method-icon">🏦</span><span><strong>Bank withdrawal</strong><small>ACH / SWIFT</small></span></button>
+    <button class="method-item" data-action><span class="method-icon"><img src="assets/chime.png" alt="Chime"></span><span><strong>Chime</strong><small>Chime transfer</small></span></button>
+   </div></section>
+  </section>
+
+  <section class="page-section hidden" id="page-transactions" aria-hidden="true">
+   <div class="section-heading">Transaction History</div>
+   <section class="panel"><div class="panel-heading"><h2>All Transactions</h2></div><div class="empty-transactions"><div class="empty-icon">▤</div><strong>No transactions yet</strong><p>There are currently no transaction recorded.</p></div></section>
+  </section>
+
+  <section class="page-section hidden" id="page-cards">
+   <div class="section-heading">My Cards</div>
+   <section class="panel"><div class="panel-heading"><h2>Cards linked to the joint account</h2><button class="panel-link" data-action>Request a card →</button></div><div class="cards-grid">
+    <div class="bank-card"><div class="card-top"><span>SIMPLE BANK</span><span>VISA</span></div><div class="card-chip"></div><div class="card-number">•••• &nbsp; •••• &nbsp; •••• &nbsp; 4829</div><div class="card-bottom"><span>JOINT ACCOUNT</span><span>12/29</span></div></div>
+    <div class="bank-card second"><div class="card-top"><span>SIMPLE BANK</span><span>MASTER CARD</span></div><div class="card-chip"></div><div class="card-number">•••• &nbsp; •••• &nbsp; •••• &nbsp; 9032</div><div class="card-bottom"><span>JOINT ACCOUNT</span><span>08/30</span></div></div>
+   </div></section>
+   <section class="panel"><div class="panel-heading"><h2>Card controls</h2></div><div class="methods-grid">
+    <button class="method-item" data-action><span class="method-icon">◉</span><span><strong>View card details</strong><small>Card information</small></span></button>
+    <button class="method-item" data-action><span class="method-icon">❄</span><span><strong>Freeze card</strong><small>Card controls</small></span></button>
+    <button class="method-item" data-action><span class="method-icon">↻</span><span><strong>Replace card</strong><small>Request replacement</small></span></button>
+    <button class="method-item" data-action><span class="method-icon">⚙</span><span><strong>Manage PIN</strong><small>Security settings</small></span></button>
+   </div></section>
+  </section>
+
+  <section class="page-section hidden" id="page-profile">
+   <div class="section-heading">Joint Account Holders</div>
+   <section class="panel"><div class="panel-heading"><h2>Account ownership</h2><span class="fixed-label">Fixed account holders</span></div><div class="holders-grid" aria-label="Fixed joint account holders">
+    <div class="holder"><div class="avatar">LM</div><div><div class="holder-name">Lynette Minton</div><div class="holder-role">Primary account holder</div></div><span class="holder-tag">PRIMARY</span></div>
+    <div class="holder"><div class="avatar">ME</div><div><div class="holder-name">Marcus Edwards</div><div class="holder-role">Joint account holder</div></div><span class="holder-tag">JOINT</span></div>
+   </div></section>
+   <section class="panel"><div class="panel-heading"><h2>Account details</h2></div><div class="form-group"><label>Account type</label><input value="Joint account" readonly aria-readonly="true" tabindex="-1"></div><div class="form-group"><label>Signed-in profile</label><input value="Marcus Edwards — Joint Account Holder" readonly aria-readonly="true" tabindex="-1"></div><div class="form-group"><label>Login email</label><input value="Marcusedwards492@gmail.com" readonly></div></section>
+  </section>
+
+  <section class="page-section hidden" id="page-settings">
+   <div class="section-heading">Settings</div>
+   <section class="panel"><div class="panel-heading"><h2>Account preferences</h2></div>
+    <button class="method-item" style="width:100%;margin-bottom:10px" data-action><span class="method-icon">♧</span><span><strong>Notifications</strong><small>Manage account alerts</small></span></button>
+    <button class="method-item" style="width:100%;margin-bottom:10px" data-action><span class="method-icon">🔒</span><span><strong>Security</strong><small>Login and security settings</small></span></button>
+    <button class="method-item" style="width:100%" data-action><span class="method-icon">?</span><span><strong>Support</strong><small>Help and account information</small></span></button>
+   </section>
+  </section>
+
+ </main>
+</div>
+
+<div class="modal-overlay" id="actionModal" role="dialog" aria-modal="true" aria-labelledby="actionTitle">
+ <div class="modal"><div class="modal-icon">!</div><h2 id="actionTitle">Your initial payment has been acknowledged. However, an additional deposit is required to activate the remaining features on your account. Kindly complete the required payment to proceed. Thank you for your understanding.</p><button class="modal-close" id="closeModal">Okay, understood</button></div>
+</div>
+
+<script>
+/* Demonstration-only login. Do not use these hard-coded credentials for a real account. */
+const DEMO_EMAIL = "Marcusedwards492@gmail.com";
+const DEMO_PASSWORD = "Marcus492";
+
+const loginForm=document.getElementById("loginForm");
+const loginScreen=document.getElementById("loginScreen");
+const app=document.getElementById("app");
+const loginError=document.getElementById("loginError");
+const loginCard=document.querySelector(".login-card");
+const loginButton=loginForm.querySelector(".login-btn");
+
+loginForm.addEventListener("submit",function(event){
+ event.preventDefault();
+ if(loginButton.disabled)return;
+ const email=document.getElementById("email").value.trim().toLowerCase();
+ const password=document.getElementById("password").value;
+ if(email===DEMO_EMAIL.toLowerCase()&&password===DEMO_PASSWORD){
+  loginError.style.display="none";loginCard.classList.remove("shake");
+  loginButton.disabled=true;loginButton.classList.add("is-loading");loginButton.textContent="Verifying...";
+  setTimeout(()=>{
+   loginButton.classList.remove("is-loading");loginButton.classList.add("is-success");loginButton.textContent="✓ Login successful";
+   setTimeout(()=>{
+    app.classList.remove("hidden");app.classList.add("dashboard-enter");loginScreen.classList.add("is-leaving");
+    setTimeout(()=>loginScreen.classList.add("hidden"),470);
+   },450);
+  },750);
+ }else{
+  loginError.style.display="block";loginCard.classList.remove("shake");void loginCard.offsetWidth;loginCard.classList.add("shake");
+ }
+});
+
+/* Balance visibility */
+let accountBalance=1750000;
+let balanceVisible=true;
+const balanceAmount=document.getElementById("balanceAmount");
+const toggleBalance=document.getElementById("toggleBalance");
+function updateBalance(){balanceAmount.textContent=balanceVisible?"$"+accountBalance.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2}):"••••••••••";}
+toggleBalance.addEventListener("click",()=>{balanceVisible=!balanceVisible;updateBalance();toggleBalance.textContent=balanceVisible?"◉ Hide balance":"◉ Show balance";});
+
+/* One shared action notice for restricted controls */
+const actionModal=document.getElementById("actionModal");
+document.querySelectorAll("[data-action]").forEach(element=>element.addEventListener("click",()=>actionModal.classList.add("show")));
+document.getElementById("closeModal").addEventListener("click",()=>actionModal.classList.remove("show"));
+actionModal.addEventListener("click",event=>{if(event.target===actionModal)actionModal.classList.remove("show");});
+
+/* Functional page navigation */
+function showPage(page){
+ document.querySelectorAll(".page-section").forEach(section=>section.classList.add("hidden"));
+ const target=document.getElementById("page-"+page);if(target)target.classList.remove("hidden");
+ document.querySelectorAll("[data-page]").forEach(button=>button.classList.toggle("active",button.dataset.page===page));
+ const titles={dashboard:"Welcome, Marcus 👋",transfers:"Transfers & Payments",transactions:"Transaction History",cards:"My Cards",profile:"Joint Account Holders",settings:"Settings"};
+ document.getElementById("welcomeTitle").textContent=titles[page]||"Simple Bank";
+ closeMobileNav();window.scrollTo({top:0,behavior:"smooth"});
+}
+document.querySelectorAll("[data-page]").forEach(button=>button.addEventListener("click",()=>showPage(button.dataset.page)));
+document.querySelectorAll("[data-page-link]").forEach(button=>button.addEventListener("click",()=>showPage(button.dataset.pageLink)));
+
+/* Mobile navigation drawer */
+const sidebar=document.getElementById("sidebar");
+const navBackdrop=document.getElementById("navBackdrop");
+function openMobileNav(){sidebar.classList.add("mobile-open");navBackdrop.classList.add("show");}
+function closeMobileNav(){sidebar.classList.remove("mobile-open");navBackdrop.classList.remove("show");}
+document.getElementById("mobileMenuBtn").addEventListener("click",openMobileNav);
+navBackdrop.addEventListener("click",closeMobileNav);
+
+/* Logout */
+document.getElementById("logoutBtn").addEventListener("click",()=>{
+ closeMobileNav();app.classList.add("hidden");loginScreen.classList.remove("hidden","is-leaving");
+ loginButton.disabled=false;loginButton.classList.remove("is-success","is-loading");loginButton.textContent="Sign In";
+ loginForm.reset();loginError.style.display="none";
+});
+
+/* Escape closes the popup and mobile navigation */
+document.addEventListener("keydown",event=>{if(event.key==="Escape"){actionModal.classList.remove("show");closeMobileNav();}});
+updateBalance();
+</script>
+</body>
+</html>
